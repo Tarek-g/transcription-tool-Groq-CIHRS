@@ -1,35 +1,35 @@
 # CIHRS Audio Transcription
 
-تطبيق لتفريغ الملفات الصوتية للمركز باستخدام واجهة ويب بسيطة وآمنة. يتيح رفع ملف صوتي والحصول على النص مع تفاصيل مثل اللغة والمدة وعدد المقاطع.
+A simple, secure web app for transcribing audio files for CIHRS. Upload an audio file and receive a transcript with language, duration, and segment details.
 
-## المزايا
-- تسجيل دخول بكلمة مرور.
-- رفع ملف صوتي والتفريغ مباشرة.
-- عرض النتائج وإمكانية النسخ بنقرة واحدة.
-- تعليمات واضحة لحدود الاستخدام داخل الواجهة.
-- دعم API مؤقت للجلسة (YOUR API) دون حفظ دائم.
+## Features
+- Password-protected access.
+- Upload and transcribe audio files.
+- Copy-ready transcript output.
+- Usage limits and guidance built into the UI.
+- Session-only API key override (YOUR API) without permanent storage.
 
-## التقنية المستخدمة
+## Tech Stack
 - Next.js
-- Cloudflare Workers (عبر OpenNext)
+- Cloudflare Workers (via OpenNext)
 - Groq Whisper API
 
-## التشغيل محليًا
+## Local Development
 ```bash
 npm install
 npm run dev
 ```
 
-## المتغيرات المطلوبة
-ضع القيم في `.env.local`:
+## Required Environment Variables
+Set these in `.env.local`:
 ```
 GROQ_API_KEY=...
 APP_PASSWORD=...
 MAX_FILE_SIZE_MB=25
 ```
 
-## النشر
-تم إعداد المشروع للنشر على Cloudflare Workers:
+## Deployment
+Configured for Cloudflare Workers:
 ```bash
 npm run deploy
 ```
