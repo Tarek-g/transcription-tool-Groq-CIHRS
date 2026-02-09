@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developers.cloudflare.com/wrangler/config-schema.json",
+  "name": "transcription-tool",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-02-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "routes": ["transcription.cihrs.org/*"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "MAX_FILE_SIZE_MB": "25"
+  }
+}
