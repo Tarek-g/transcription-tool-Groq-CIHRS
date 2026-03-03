@@ -26,6 +26,8 @@ export default function DemoV2Page() {
   const [showHelp, setShowHelp] = useState(false);
   const [helpTab, setHelpTab] = useState<HelpTab>("limits");
   const [apiKeyOverride, setApiKeyOverride] = useState<string>("");
+  const [apiSaved, setApiSaved] = useState(false);
+  const [apiSaveError, setApiSaveError] = useState<string | null>(null);
 
   useEffect(() => {
     const stored =
@@ -179,14 +181,26 @@ export default function DemoV2Page() {
                 onClick={() => {
                   if (typeof window === "undefined") return;
                   const trimmed = apiKeyOverride.trim();
-                  if (trimmed) {
-                    window.sessionStorage.setItem("groq_api_key_override", trimmed);
-                    setApiKeyOverride(trimmed);
+                  if (!trimmed) {
+                    setApiSaved(false);
+                    setApiSaveError("Please enter an API key first.");
+                    window.setTimeout(() => setApiSaveError(null), 2000);
+                    return;
                   }
+
+                  window.sessionStorage.setItem("groq_api_key_override", trimmed);
+                  setApiKeyOverride(trimmed);
+                  setApiSaveError(null);
+                  setApiSaved(true);
+                  window.setTimeout(() => setApiSaved(false), 2000);
                 }}
               >
                 Save Session Key
               </button>
+              {apiSaved && (
+                <p className="v2-note">API key saved for this session.</p>
+              )}
+              {apiSaveError && <p className="v2-error">{apiSaveError}</p>}
             </div>
           )}
         </header>
