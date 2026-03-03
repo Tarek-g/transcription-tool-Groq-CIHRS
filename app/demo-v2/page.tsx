@@ -130,7 +130,7 @@ export default function DemoV2Page() {
       <section className="v2-wrap">
         <header className="v2-hero">
           <div className="v2-topbar">
-            <p className="v2-kicker">CIHRS - Functional UI v2 Demo</p>
+            <p className="v2-kicker">CIHRS - Transcription Workspace</p>
             <div className="v2-topbar-actions">
               <button
                 type="button"
