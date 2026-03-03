@@ -9,7 +9,12 @@ export function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  if (pathname === "/login" || pathname === "/api/login") {
+  if (
+    pathname === "/login" ||
+    pathname === "/api/login" ||
+    pathname.startsWith("/api/demo/") ||
+    pathname.startsWith("/demo")
+  ) {
     return NextResponse.next();
   }
 

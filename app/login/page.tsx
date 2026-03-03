@@ -4,6 +4,7 @@ import { useState } from "react";
 
 export default function LoginPage() {
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -33,45 +34,48 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="edge-frame flex items-center justify-center">
-      <div className="w-full max-w-md">
-        <p className="section-label mb-6 text-center">
-          Cairo Institute for Human Rights Studies
-        </p>
+    <main className="v2-shell v2-login-shell">
+      <div className="v2-orb v2-orb-a" />
+      <div className="v2-orb v2-orb-b" />
 
-        <div className="card-surface rounded-2xl p-10 sm:p-12">
-          <h1 className="text-3xl font-bold text-[var(--ink)]">
-            Secure access
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-            This workspace is restricted. Enter the password to continue.
+      <section className="v2-wrap v2-login-wrap">
+        <div className="v2-login-card">
+          <p className="v2-kicker">Cairo Institute for Human Rights Studies</p>
+          <h1 className="v2-login-title">Secure Access</h1>
+          <p className="v2-login-text">
+            This workspace is restricted. Enter your password to continue.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+          <form className="v2-form" onSubmit={handleSubmit}>
             <input
-              type="password"
+              type={showPassword ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Access password"
-              className="neo-input w-full rounded-xl bg-white px-5 py-4 text-base"
+              className="v2-input"
               required
             />
+
+            <button
+              type="button"
+              className="v2-text-link"
+              onClick={() => setShowPassword((v) => !v)}
+            >
+              {showPassword ? "Hide password" : "Show password"}
+            </button>
+
             <button
               type="submit"
-              disabled={busy}
-              className="neo-button w-full rounded-xl px-8 py-4 text-sm uppercase tracking-wider transition disabled:cursor-not-allowed disabled:opacity-50"
+              disabled={busy || !password.trim()}
+              className="v2-btn v2-btn-primary"
             >
-              {busy ? "Checking…" : "Continue"}
+              {busy ? "Checking..." : "Continue"}
             </button>
           </form>
 
-          {error && (
-            <div className="mt-6 rounded-xl border-2 border-red-600 bg-red-50 px-5 py-4 text-sm text-red-800 shadow-[3px_3px_0_rgba(220,38,38,0.4)]">
-              {error}
-            </div>
-          )}
+          {error && <p className="v2-error">{error}</p>}
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
